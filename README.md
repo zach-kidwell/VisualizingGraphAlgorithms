@@ -104,6 +104,17 @@ Open `http://localhost:5173`. The API runs on `http://localhost:8000`.
 docker compose up --build
 ```
 
+## Render Deployment
+
+This repo includes a root-level `render.yaml` Blueprint. In Render, choose Blueprint deployment from `zach-kidwell/VisualizingGraphAlgorithms` on the `main` branch and leave the Blueprint path as `render.yaml`.
+
+The Blueprint creates:
+
+- `visualizing-graph-algorithms-api`: FastAPI web service
+- `visualizing-graph-algorithms`: static React site
+
+The static site receives `VITE_API_BASE_URL` from the API service's Render URL, and the backend allows localhost plus Render `onrender.com` origins for CORS.
+
 ## Testing
 
 ```powershell
