@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+*.sqlite3
+node_modules/
+dist/
+.vite/
+.env
+.DS_Store
