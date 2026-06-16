@@ -1,4 +1,5 @@
 from app.algorithms import astar, bfs, dfs, greedy_best_first, ucs
+from app.algorithms.shor import simulate_shor
 from app.models.graph import Edge, Graph, Node
 
 
@@ -46,3 +47,10 @@ def test_dfs_and_greedy_return_step_traces():
     graph = sample_weighted_graph()
     assert dfs.run(graph, "A", "D").steps
     assert greedy_best_first.run(graph, "A", "D").steps
+
+
+def test_shor_simulation_factors_15():
+    result = simulate_shor(15, base=2)
+    assert result.metrics.success is True
+    assert sorted(result.metrics.factors) == [3, 5]
+    assert result.metrics.period == 4

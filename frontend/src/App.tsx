@@ -1,13 +1,14 @@
-import { BarChart3, Database, GitCompare, Network } from "lucide-react";
+import { Atom, BarChart3, Database, GitCompare, Network } from "lucide-react";
 import type { ReactNode } from "react";
 import { useCallback, useState } from "react";
 import { ComplexityTable } from "./components/ComplexityTable";
 import { ComparePage } from "./pages/ComparePage";
 import { SavedRunsPage } from "./pages/SavedRunsPage";
+import { ShorPage } from "./pages/ShorPage";
 import { VisualizerPage } from "./pages/VisualizerPage";
 import type { Graph, GraphGenerationConfig } from "./types";
 
-type Tab = "visualizer" | "compare" | "complexity" | "saved";
+type Tab = "visualizer" | "compare" | "shor" | "complexity" | "saved";
 
 export default function App() {
   const [tab, setTab] = useState<Tab>("visualizer");
@@ -32,6 +33,7 @@ export default function App() {
           <nav className="flex flex-wrap gap-2">
             <NavButton active={tab === "visualizer"} onClick={() => setTab("visualizer")} icon={<Network size={16} />} label="Visualizer" />
             <NavButton active={tab === "compare"} onClick={() => setTab("compare")} icon={<GitCompare size={16} />} label="Compare" />
+            <NavButton active={tab === "shor"} onClick={() => setTab("shor")} icon={<Atom size={16} />} label="Shor" />
             <NavButton active={tab === "complexity"} onClick={() => setTab("complexity")} icon={<BarChart3 size={16} />} label="Complexity" />
             <NavButton active={tab === "saved"} onClick={() => setTab("saved")} icon={<Database size={16} />} label="Saved Runs" />
           </nav>
@@ -40,6 +42,7 @@ export default function App() {
       <div className="mx-auto max-w-[1600px] px-5 py-5">
         {tab === "visualizer" && <VisualizerPage onContextChange={updateShared} />}
         {tab === "compare" && <ComparePage graph={shared.graph} startNode={shared.startNode} goalNode={shared.goalNode} config={shared.config} />}
+        {tab === "shor" && <ShorPage />}
         {tab === "complexity" && <ComplexityTable />}
         {tab === "saved" && <SavedRunsPage />}
       </div>

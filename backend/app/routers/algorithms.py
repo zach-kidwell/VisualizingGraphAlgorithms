@@ -1,7 +1,8 @@
 from fastapi import APIRouter, HTTPException
 
+from app.algorithms.shor import simulate_shor
 from app.repositories.run_repository import save_run
-from app.schemas.algorithm_schema import AlgorithmRunRequest, AlgorithmRunResponse, CompareRequest, CompareResult, ComplexityInfo
+from app.schemas.algorithm_schema import AlgorithmRunRequest, AlgorithmRunResponse, CompareRequest, CompareResult, ComplexityInfo, ShorRunRequest, ShorRunResponse
 from app.services.algorithm_runner import run_algorithm
 from app.services.metrics_service import COMPLEXITIES, mark_optimal_runs
 
@@ -52,3 +53,11 @@ def compare(request: CompareRequest) -> list[CompareResult]:
 @router.get("/complexities", response_model=list[ComplexityInfo])
 def complexities() -> list[ComplexityInfo]:
     return [ComplexityInfo(**entry) for entry in COMPLEXITIES]
+
+
+@router.post("/shor", response_model=ShorRunResponse)
+def shor(request: ShorRunRequest) -> ShorRunResponse:
+    try:
+        return ShorRunResponse(run=simulate_shor(request.n, request.base, request.seed))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc

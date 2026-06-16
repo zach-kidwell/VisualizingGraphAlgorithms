@@ -29,4 +29,12 @@ def test_generate_and_run_bfs():
 def test_complexities_endpoint_contains_all_algorithms():
     response = client.get("/api/algorithms/complexities")
     assert response.status_code == 200
-    assert len(response.json()) == 5
+    assert len(response.json()) == 6
+
+
+def test_shor_endpoint_returns_steps():
+    response = client.post("/api/algorithms/shor", json={"n": 21, "base": 2})
+    assert response.status_code == 200
+    payload = response.json()["run"]
+    assert payload["metrics"]["success"] is True
+    assert payload["steps"]

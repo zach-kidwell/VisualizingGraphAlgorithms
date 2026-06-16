@@ -19,6 +19,7 @@ This project demonstrates computer science fundamentals and production-oriented 
 - Generate reproducible random graphs from node count, edge density, direction, weights, and seed.
 - Generate grid/maze-style graphs with configurable dimensions and wall density.
 - Run BFS, DFS, UCS/Dijkstra, Greedy Best-First Search, and A*.
+- Simulate Shor's algorithm for small integer factorization examples.
 - Step forward, step backward, play, pause, reset, and adjust animation speed.
 - Visualize start, goal, current node, frontier, explored nodes, considered edges, and final path.
 - Track nodes expanded, edges checked, path length, path cost, steps, runtime, max frontier size, and success.
@@ -71,6 +72,7 @@ The backend owns graph generation, algorithm execution, trace generation, metric
 - `POST /api/graphs/generate` creates a random or grid graph.
 - `POST /api/algorithms/run` runs one algorithm and returns all visualization steps.
 - `POST /api/algorithms/compare` runs multiple algorithms on the same graph.
+- `POST /api/algorithms/shor` simulates Shor's factoring flow for a small integer.
 - `GET /api/algorithms/complexities` returns complexity reference data.
 - `GET /api/runs` lists saved run summaries.
 - `GET /api/runs/{id}` returns one saved run.
@@ -132,6 +134,7 @@ npm test
 - UCS/Dijkstra is optimal with nonnegative edge weights.
 - Greedy Best-First Search uses Euclidean distance to move toward the goal quickly but is not guaranteed optimal.
 - A* combines path cost and Euclidean heuristic and is optimal when the heuristic is admissible and consistent.
+- Shor's algorithm factors integers by reducing factoring to period finding. This app simulates the control flow and period-finding result classically for small inputs; it is educational, not a real quantum circuit execution engine.
 
 ## Future Improvements
 
@@ -143,6 +146,6 @@ npm test
 
 ## Resume Bullets
 
-- Implemented BFS, DFS, UCS/Dijkstra, Greedy Best-First Search, and A* in a FastAPI backend that emits step-by-step graph traversal traces for interactive visualization.
+- Implemented BFS, DFS, UCS/Dijkstra, Greedy Best-First Search, A*, and a Shor's algorithm simulator in a FastAPI backend that emits step-by-step traces for interactive visualization.
 - Built a React + TypeScript algorithm visualization engine with Cytoscape.js, playback controls, frontier/explored/path coloring, and metrics panels for nodes expanded, path cost, runtime, and frontier size.
 - Designed a full-stack architecture with typed Pydantic models, reusable algorithm services, SQLite run persistence, Docker Compose deployment, and side-by-side algorithm comparison.

@@ -1,4 +1,4 @@
-import type { AlgorithmName, AlgorithmRun, CompareResult, ComplexityInfo, Graph, GraphGenerationConfig, SavedRunSummary } from "../types";
+import type { AlgorithmName, AlgorithmRun, CompareResult, ComplexityInfo, Graph, GraphGenerationConfig, SavedRunSummary, ShorRun } from "../types";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";
 
@@ -61,4 +61,12 @@ export function getRun(id: number): Promise<AlgorithmRun> {
 
 export function deleteRun(id: number): Promise<void> {
   return request<void>(`/api/runs/${id}`, { method: "DELETE" });
+}
+
+export async function runShor(params: { n: number; base?: number | null; seed?: number | null }): Promise<ShorRun> {
+  const payload = await request<{ run: ShorRun }>("/api/algorithms/shor", {
+    method: "POST",
+    body: JSON.stringify(params),
+  });
+  return payload.run;
 }

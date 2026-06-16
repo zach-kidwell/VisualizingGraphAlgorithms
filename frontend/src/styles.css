@@ -42,4 +42,9 @@
   .legend.frontier { @apply bg-[#fbbf24] text-ink; }
   .legend.explored { @apply bg-slate-300 text-ink; }
   .legend.path { @apply bg-green-600 text-white; }
+  .shor-step { @apply grid grid-cols-[44px_minmax(0,1fr)] gap-4 rounded-lg border border-line bg-panel p-4; }
+  .shor-step > span { @apply flex h-10 w-10 items-center justify-center rounded-md bg-teal text-sm font-black text-white; }
+  .shor-step h3 { @apply text-base font-black text-ink; }
+  .shor-step strong { @apply mt-1 block break-words font-mono text-sm text-teal; }
+  .shor-step p { @apply mt-2 text-sm leading-6 text-slate-600; }
 }

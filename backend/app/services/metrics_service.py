@@ -69,4 +69,14 @@ COMPLEXITIES = [
         "uses_heuristic": "Yes",
         "best_use_case": "Pathfinding when a reliable heuristic is available.",
     },
+    {
+        "algorithm": "Shor's Algorithm",
+        "complete": "Yes for integer factorization on an ideal fault-tolerant quantum computer",
+        "optimal": "Not a shortest-path algorithm",
+        "time_complexity": "Polynomial in log N; commonly O((log N)^3) for quantum order finding",
+        "space_complexity": "Polynomial in log N",
+        "weighted_edges": "N/A",
+        "uses_heuristic": "No",
+        "best_use_case": "Factoring integers by reducing factoring to period finding.",
+    },
 ]

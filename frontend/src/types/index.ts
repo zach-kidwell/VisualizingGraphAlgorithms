@@ -99,3 +99,27 @@ export interface SavedRunSummary {
   metrics: AlgorithmMetrics;
   created_at: string;
 }
+
+export interface ShorStep {
+  step: number;
+  title: string;
+  value: string;
+  notes: string;
+}
+
+export interface ShorMetrics {
+  input_number: number;
+  base?: number | null;
+  period?: number | null;
+  factors: number[];
+  attempts: number;
+  runtime_ms: number;
+  simulated: boolean;
+  success: boolean;
+}
+
+export interface ShorRun {
+  n: number;
+  steps: ShorStep[];
+  metrics: ShorMetrics;
+}
