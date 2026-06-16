@@ -6,14 +6,19 @@ from app.models.run import AlgorithmRun
 
 
 def mark_optimal_runs(graph: Graph, runs: list[AlgorithmRun]) -> dict[str, bool | None]:
-    found_costs = [run.metrics.path_cost for run in runs if run.metrics.found]
+    pathfinding_runs = [run for run in runs if run.algorithm != "grover"]
+    found_costs = [run.metrics.path_cost for run in pathfinding_runs if run.metrics.found]
     if not found_costs:
         return {run.algorithm: None for run in runs}
     best_cost = min(found_costs)
     return {
-        run.algorithm: (abs(path_cost(graph, run.steps[-1].final_path if run.steps else []) - best_cost) < 1e-9)
-        if run.metrics.found
-        else False
+        run.algorithm: None
+        if run.algorithm == "grover"
+        else (
+            abs(path_cost(graph, run.steps[-1].final_path if run.steps else []) - best_cost) < 1e-9
+            if run.metrics.found
+            else False
+        )
         for run in runs
     }
 
@@ -78,5 +83,15 @@ COMPLEXITIES = [
         "weighted_edges": "N/A",
         "uses_heuristic": "No",
         "best_use_case": "Factoring integers by reducing factoring to period finding.",
+    },
+    {
+        "algorithm": "Grover's Algorithm",
+        "complete": "Yes for finding a marked item with a valid oracle",
+        "optimal": "Optimal query complexity for unstructured search",
+        "time_complexity": "O(sqrt(N)) oracle queries",
+        "space_complexity": "O(log N) qubits plus oracle workspace",
+        "weighted_edges": "N/A",
+        "uses_heuristic": "No",
+        "best_use_case": "Finding a marked item in an unstructured search space.",
     },
 ]

@@ -1,4 +1,4 @@
-export type AlgorithmName = "bfs" | "dfs" | "ucs" | "greedy" | "astar";
+export type AlgorithmName = "bfs" | "dfs" | "ucs" | "greedy" | "astar" | "grover";
 
 export interface GraphNode {
   id: string;

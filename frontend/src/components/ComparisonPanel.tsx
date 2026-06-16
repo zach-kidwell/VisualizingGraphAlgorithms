@@ -6,7 +6,8 @@ export function ComparisonPanel({ results }: { results: CompareResult[] }) {
     return <p className="text-sm text-slate-500">Run comparison to evaluate all algorithms on the same graph.</p>;
   }
   const fastest = Math.min(...results.map((item) => item.metrics.runtime_ms));
-  const cheapest = Math.min(...results.filter((item) => item.metrics.found).map((item) => item.metrics.path_cost));
+  const pathResults = results.filter((item) => item.algorithm !== "grover" && item.metrics.found);
+  const cheapest = pathResults.length ? Math.min(...pathResults.map((item) => item.metrics.path_cost)) : Number.NaN;
   const fewestExpanded = Math.min(...results.map((item) => item.metrics.nodes_expanded));
 
   return (
@@ -17,9 +18,9 @@ export function ComparisonPanel({ results }: { results: CompareResult[] }) {
           <p>{item.metrics.found ? item.final_path.join(" -> ") : "No path found"}</p>
           <div className="space-y-2 text-sm">
             <Badge active={item.metrics.runtime_ms === fastest} label={`${item.metrics.runtime_ms} ms`} />
-            <Badge active={item.metrics.path_cost === cheapest} label={`cost ${item.metrics.path_cost}`} />
+            <Badge active={item.algorithm !== "grover" && item.metrics.path_cost === cheapest} label={item.algorithm === "grover" ? "node search" : `cost ${item.metrics.path_cost}`} />
             <Badge active={item.metrics.nodes_expanded === fewestExpanded} label={`${item.metrics.nodes_expanded} expanded`} />
-            <Badge active={Boolean(item.optimal)} label={item.optimal ? "optimal" : "not optimal"} />
+            <Badge active={Boolean(item.optimal)} label={item.optimal === null || item.optimal === undefined ? "not pathfinding" : item.optimal ? "optimal" : "not optimal"} />
           </div>
         </article>
       ))}

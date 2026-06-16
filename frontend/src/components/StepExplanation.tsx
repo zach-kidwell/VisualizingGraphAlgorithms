@@ -13,7 +13,7 @@ export function StepExplanation({ step }: { step?: AlgorithmStep }) {
             <div className="metric"><span>Frontier</span><strong>{step.frontier.length}</strong></div>
             <div className="metric"><span>Explored</span><strong>{step.explored.length}</strong></div>
           </div>
-          <p className="break-words text-xs text-slate-500">Path: {step.current_path.join(" -> ") || "-"}</p>
+          <p className="break-words text-xs text-slate-500">Path / active states: {step.current_path.join(" -> ") || "-"}</p>
         </div>
       ) : (
         <p className="text-sm text-slate-500">Run an algorithm to see each decision the backend produced.</p>

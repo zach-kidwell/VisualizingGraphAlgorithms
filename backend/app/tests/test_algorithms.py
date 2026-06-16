@@ -1,4 +1,4 @@
-from app.algorithms import astar, bfs, dfs, greedy_best_first, ucs
+from app.algorithms import astar, bfs, dfs, greedy_best_first, grover, ucs
 from app.algorithms.shor import simulate_shor
 from app.models.graph import Edge, Graph, Node
 
@@ -54,3 +54,10 @@ def test_shor_simulation_factors_15():
     assert result.metrics.success is True
     assert sorted(result.metrics.factors) == [3, 5]
     assert result.metrics.period == 4
+
+
+def test_grover_marks_goal_node_in_graph_space():
+    result = grover.run(sample_weighted_graph(), "A", "D")
+    assert result.metrics.found is True
+    assert result.steps[-1].final_path == ["D"]
+    assert result.metrics.edges_checked == 0

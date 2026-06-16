@@ -29,7 +29,7 @@ def test_generate_and_run_bfs():
 def test_complexities_endpoint_contains_all_algorithms():
     response = client.get("/api/algorithms/complexities")
     assert response.status_code == 200
-    assert len(response.json()) == 6
+    assert len(response.json()) == 7
 
 
 def test_shor_endpoint_returns_steps():

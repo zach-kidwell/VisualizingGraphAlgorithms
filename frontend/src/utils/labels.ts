@@ -6,6 +6,7 @@ export const algorithmLabels: Record<AlgorithmName, string> = {
   ucs: "UCS / Dijkstra",
   greedy: "Greedy Best-First",
   astar: "A*",
+  grover: "Grover",
 };
 
-export const algorithms: AlgorithmName[] = ["bfs", "dfs", "ucs", "greedy", "astar"];
+export const algorithms: AlgorithmName[] = ["bfs", "dfs", "ucs", "greedy", "astar", "grover"];

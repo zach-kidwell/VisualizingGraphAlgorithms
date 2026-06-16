@@ -8,7 +8,7 @@ from app.algorithms.shor import ShorRun
 from app.models.graph import Graph, GraphGenerationConfig
 from app.models.run import AlgorithmMetrics, AlgorithmRun, AlgorithmStep
 
-AlgorithmName = Literal["bfs", "dfs", "ucs", "dijkstra", "greedy", "astar"]
+AlgorithmName = Literal["bfs", "dfs", "ucs", "dijkstra", "greedy", "astar", "grover"]
 
 
 class AlgorithmRunRequest(BaseModel):

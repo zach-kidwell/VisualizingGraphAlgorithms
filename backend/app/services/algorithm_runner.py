@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from app.algorithms import astar, bfs, dfs, greedy_best_first, ucs
+from app.algorithms import astar, bfs, dfs, greedy_best_first, grover, ucs
 from app.models.graph import Graph, GraphGenerationConfig
 from app.models.run import AlgorithmRun
 
@@ -11,6 +11,7 @@ RUNNERS = {
     "dijkstra": ucs.run,
     "greedy": greedy_best_first.run,
     "astar": astar.run,
+    "grover": grover.run,
 }
 
 

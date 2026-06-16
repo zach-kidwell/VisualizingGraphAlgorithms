@@ -18,7 +18,7 @@ This project demonstrates computer science fundamentals and production-oriented 
 
 - Generate reproducible random graphs from node count, edge density, direction, weights, and seed.
 - Generate grid/maze-style graphs with configurable dimensions and wall density.
-- Run BFS, DFS, UCS/Dijkstra, Greedy Best-First Search, and A*.
+- Run BFS, DFS, UCS/Dijkstra, Greedy Best-First Search, A*, and Grover's algorithm.
 - Simulate Shor's algorithm for small integer factorization examples.
 - Step forward, step backward, play, pause, reset, and adjust animation speed.
 - Visualize start, goal, current node, frontier, explored nodes, considered edges, and final path.
@@ -134,6 +134,7 @@ npm test
 - UCS/Dijkstra is optimal with nonnegative edge weights.
 - Greedy Best-First Search uses Euclidean distance to move toward the goal quickly but is not guaranteed optimal.
 - A* combines path cost and Euclidean heuristic and is optimal when the heuristic is admissible and consistent.
+- Grover's algorithm treats the graph nodes as an unstructured search space and uses the selected goal node as the marked item. The visualization shows oracle/diffusion iterations rather than edge traversal.
 - Shor's algorithm factors integers by reducing factoring to period finding. This app simulates the control flow and period-finding result classically for small inputs; it is educational, not a real quantum circuit execution engine.
 
 ## Future Improvements
@@ -146,6 +147,6 @@ npm test
 
 ## Resume Bullets
 
-- Implemented BFS, DFS, UCS/Dijkstra, Greedy Best-First Search, A*, and a Shor's algorithm simulator in a FastAPI backend that emits step-by-step traces for interactive visualization.
+- Implemented BFS, DFS, UCS/Dijkstra, Greedy Best-First Search, A*, Grover's algorithm, and a Shor's algorithm simulator in a FastAPI backend that emits step-by-step traces for interactive visualization.
 - Built a React + TypeScript algorithm visualization engine with Cytoscape.js, playback controls, frontier/explored/path coloring, and metrics panels for nodes expanded, path cost, runtime, and frontier size.
 - Designed a full-stack architecture with typed Pydantic models, reusable algorithm services, SQLite run persistence, Docker Compose deployment, and side-by-side algorithm comparison.
